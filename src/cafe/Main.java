@@ -1,11 +1,11 @@
-import cafe.drinks.config.CafeConfig;
-import cafe.drinks.Tea;
+import java.time.LocalTime;
+
+import cafe.drinks.CustomDrink;
 import cafe.drinks.Drink;
-import cafe.drinks.Coffee;
+import cafe.drinks.config.CafeConfig;
 import cafe.drinks.decorator.OwnMugDecorator;
 import cafe.drinks.decorator.ToGoDecorator;
 import cafe.drinks.factory.DrinkFactory;
-import cafe.drinks.CustomDrink;
 import cafe.observers.EmployeeObserver;
 import cafe.orders.Command;
 import cafe.orders.OrderCommand;
@@ -14,6 +14,7 @@ import cafe.payment.CardPayment;
 import cafe.payment.CashPayment;
 import cafe.payment.Checkout;
 import cafe.payment.PaymentCommand;
+import cafe.table.CafeTable;
 
 void main() {
   // observer
@@ -78,4 +79,30 @@ void main() {
 
   new OrderCommand(order, coffeeOwnMugToGo + " in " + cafeName).execute();
   new OrderCommand(order, teaOwnMug + " in " + cafeName).execute();
+
+  // STATE - CafeTable
+  System.out.println("\n\nState:");
+
+  CafeTable table1 = new CafeTable();
+  // Rezervace stolu v 10:00
+  table1.reserve(LocalTime.of(10, 0));
+  // Po pěti minutách je stůl stále rezervovaný
+  System.out.println(table1.getStatus(LocalTime.of(10, 5)));
+  // RESERVED
+  // Po deseti minutách rezervace vyprší
+  System.out.println(table1.getStatus(LocalTime.of(10, 10)));
+  // AVAILABLE
+  // Obsazení stolu ve 12:00
+  table1.occupy(LocalTime.of(12, 0));
+  // Po hodině a půl je stůl stále obsazený
+  System.out.println(table1.getStatus(LocalTime.of(13, 30)));
+  // OCCUPIED
+  // Po dvou hodinách se stůl automaticky uvolní
+  System.out.println(table1.getStatus(LocalTime.of(14, 0)));
+  // AVAILABLE
+  // Obsazení s využitím aktuálního systémového času
+  table1.occupy();
+  System.out.println(table1.getStatus());
+  // OCCUPIED
+
 }
