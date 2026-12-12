@@ -1,13 +1,16 @@
 import java.time.LocalTime;
 
+import cafe.drinks.Coffee;
 import cafe.drinks.CustomDrink;
 import cafe.drinks.Drink;
+import cafe.drinks.Tea;
 import cafe.drinks.config.CafeConfig;
 import cafe.drinks.decorator.OwnMugDecorator;
 import cafe.drinks.decorator.ToGoDecorator;
 import cafe.drinks.factory.DrinkFactory;
 import cafe.observers.EmployeeObserver;
 import cafe.orders.Command;
+import cafe.orders.DrinkOrder;
 import cafe.orders.OrderCommand;
 import cafe.orders.OrderSubject;
 import cafe.payment.CardPayment;
@@ -105,4 +108,15 @@ void main() {
   System.out.println(table1.getStatus());
   // OCCUPIED
 
+  // TEMPLATE AND COMPOSITE
+  System.out.println("\n\nTemplate and Composite:");
+  DrinkOrder mobileOrder = new DrinkOrder();
+  mobileOrder.add(new Coffee());
+  mobileOrder.add(new Tea());
+  Command mobileOrderCommand = new OrderCommand(
+    order,
+    "New mobile app order created"
+  );
+  mobileOrderCommand.execute();
+  mobileOrder.prepare();
 }
